@@ -12,7 +12,7 @@
       "name": "showpad-apps",
       "source": "./",
       "description": "Showpad App v2 lifecycle (scaffolding, CLI, manifest, extensions, upload) and HTML5 web apps.",
-      "version": "1.2.0",
+      "version": "1.3.0",
       "author": {
         "name": "Showpad"
       },

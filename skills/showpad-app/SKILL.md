@@ -1,7 +1,7 @@
 ---
 name: showpad-app
-description: This skill should be used when the user asks to "create a Showpad App", "scaffold a Showpad App", "build a Showpad App", "develop a Showpad App v2", "upload a Showpad App", "bundle a Showpad App", "add a Showpad extension", "create an experience type", "create a custom editor", "create admin settings extension", "create user settings extension", "create add content extension", "create asset viewer extension", "create shared space extension", or anything related to Showpad Apps v2 development, the Showpad CLI, or the Experience App SDK. For a zipped HTML5 web app uploaded to the Library as an asset, or when deciding between the two, use the showpad-html-app skill instead.
-version: 1.2.0
+description: This skill should be used when the user asks to "create a Showpad App", "scaffold a Showpad App", "build a Showpad App", "develop a Showpad App v2", "upload a Showpad App", "bundle a Showpad App", "add a Showpad extension", "create an experience type", "create a custom editor", "create admin settings extension", "create user settings extension", "create add content extension", "create asset viewer extension", "create shared space extension", or anything related to Showpad Apps v2 development, the Showpad CLI, or the Experience App SDK. Also use it whenever the user asks to build any interactive tool or content for Showpad without naming the format (for example "build a Showpad ROI calculator", "a product configurator for Showpad", "an interactive quiz for our Showpad reps"). It starts by choosing between a Showpad App v2 and an HTML5 web app: admin configuration requires a Showpad App v2, and sharing externally requires an HTML5 web app (showpad-html-app skill).
+version: 1.3.0
 ---
 
 # Showpad App v2 Developer Skill
@@ -20,7 +20,27 @@ You guide developers through the Showpad App v2 lifecycle: scaffold → develop 
 | `showpad-app-editor-sdk` skill     | building a Custom Editor (`editorFolder`, `ShowpadEditor.*`)           |
 | `showpad-html-app` skill           | the user wants a static HTML5 web app (Library `.zip` asset) instead   |
 
-**Check first that a Showpad App is the right fit.** If the user wants self-contained interactive content with no admin configuration, no `trackEvent`, no AppsDB, and it must be shareable in Shared Spaces, an HTML5 web app is simpler: switch to the `showpad-html-app` skill. "Showpad app" in casual speech can mean either, so ask if it's unclear.
+## Step 0 — Choose the format: HTML5 web app or Showpad App v2
+
+"Build a Showpad app" can mean either format. Choose one before you ask any Phase 1 question or write any code. Two questions decide it:
+
+1. **Must admins be able to configure the app** (texts, assets, settings, teams… changed in Showpad without rebuilding it)?
+2. **Must the app be shared** with external people (put in a Shared Space, or sent by email or link)?
+
+Apply the rules in order and stop at the first one that matches:
+
+| Configurable by admins? | Shared? | Format                                                                                                                                                                      |
+| :---------------------: | :-----: | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+|           Yes           |   No    | **Showpad App v2**: the only format with admin configuration. Continue with this skill.                                                                                     |
+|           No            |   Yes   | **HTML5 web app**: the only format that can be shared. Give the warning below, then switch to the `showpad-html-app` skill.                                                 |
+|           Yes           |   Yes   | **No format does both.** Tell the user, and ask which one matters more. If sharing wins, give the warning below. Don't build until they answer.                              |
+|           No            |   No    | Needs `trackEvent`, AppsDB, or a place in Showpad's own UI (settings, Add Content, asset viewer, Shared Space Quick Actions)? **Showpad App v2**. Otherwise **HTML5 web app**: it's simpler and works anywhere an asset can. |
+
+Take the answers from the user's message when it gives them: "the marketing team updates the prices" means configurable, and "reps send it to prospects" means shared. If either one is unclear, ask both questions in one message, in plain words. Don't guess.
+
+**Warning when the choice is an HTML5 web app because it must be shared.** Before building, tell the user plainly: *the app won't be configurable. Admins can't change its texts, assets or settings in Showpad. Every change means editing the code, rebuilding the zip and uploading it again. It also can't use `trackEvent` or AppsDB.* Ask for confirmation if they had mentioned anything that sounds like configuration.
+
+State the chosen format and the reason in one line (for example: "Showpad App v2, because admins need to set the product list"), then continue.
 
 Don't start scaffolding until the Phase 1 questions are answered. If the user's message already answers them, go straight to Phase 2.
 

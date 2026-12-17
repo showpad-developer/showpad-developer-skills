@@ -1,7 +1,7 @@
 ---
 name: showpad-html-app
-description: Use when building an HTML5 web app as a Showpad asset, with no admin configuration, linking to Showpad files from HTML with showpad:// URLs, or deciding between an HTML5 web app and a Showpad App v2 for interactive Showpad content.
-version: 1.0.0
+description: Use when building an HTML5 web app as a Showpad asset or when a Showpad app must be shared externally (Shared Spaces, email, link). A web app can be shared but can't be configured by admins: to choose between a web app and a Showpad App v2, use the showpad-app skill.
+version: 1.3.0
 ---
 
 # Showpad HTML5 Web Apps
@@ -10,22 +10,11 @@ An HTML5 web app is a static site (HTML, CSS, JS, images, fonts) zipped and uplo
 
 Source: https://developer.showpad.com/docs/html5-apps/intro/
 
-## Decide first: web app or Showpad App?
+## Check the fit first
 
-|                                     |                              HTML5 web app                              |                                            Showpad App v2                                            |
-| ----------------------------------- | :---------------------------------------------------------------------: | :--------------------------------------------------------------------------------------------------: |
-| What it is                          |                        A Library asset (`.zip`)                         |                             Extensions installed in the org (`.showpad`)                             |
-| Where it shows up                   | Anywhere an asset can: Library, Experiences, Collections, Shared Spaces | Where its extension types plug in (Experiences, settings, asset viewer, Shared Space Quick Actions…) |
-| Shared externally as content        |                                    ✓                                    |                             ✗ (an experience can't go in a Shared Space)                             |
-| Admin configuration                 |                                    ✗                                    |                                                  ✓                                                   |
-| Interaction tracking (`trackEvent`) |                                    ✗                                    |                                                  ✓                                                   |
-| AppsDB                              |                                    ✗                                    |                                                  ✓                                                   |
-| Best for                            |               Static HTML app with no admin configuration               |                             Configurable tools, guided experiences, ...                              |
+A web app can be shared externally (Shared Spaces, email, link), but **admins can't configure it**. If the app must be configurable by admins, or needs `trackEvent`, AppsDB or a place in Showpad's own UI, it must be a Showpad App v2: stop and load the `showpad-app` skill, which makes this choice in its Step 0.
 
-- **Web app** (this skill): build once and reuse everywhere, no admin customization, shareable externally via Shared Spaces.
-- **Showpad App v2** (load the `showpad-app` skill): trackable interactions, admin configuration, persistent shared data, or extending Showpad's own UI.
-
-A web app has **no runtime configuration** (no config API or editor; everything is fixed at build time), **no `trackEvent`** (Showpad logs only the asset open) and **no guaranteed cross-origin requests** (the viewer is sandboxed and may block external APIs). If the user needs any of these, propose a Showpad App instead of working around it, then hand over to the `showpad-app` skill.
+**Warn the user in your first reply, before you write any file.** Give the whole warning, not a shortened one: the app won't be configurable. Admins can't change its texts, assets or settings in Showpad, and every change means editing the code, rebuilding the zip and uploading it again. It also can't use `trackEvent` (Showpad logs only the asset open) or AppsDB.
 
 ## Hard packaging rules
 
@@ -37,6 +26,7 @@ A web app has **no runtime configuration** (no config API or editor; everything 
 | All paths **relative** (`./js/app.js`, not `/js/app.js`)                                       | The app isn't served from the domain root              |
 | Every library, font and image goes **inside the zip**. No CDNs and no runtime API dependencies | It must work offline. Downloaded apps run from the zip |
 | Static files only. No PHP, Ruby, .NET or other server-side code                                | No server runtime                                      |
+| Don't rely on cross-origin requests to external APIs                                           | The viewer is sandboxed and may block them             |
 
 Bundler settings that keep paths relative:
 

@@ -46,7 +46,7 @@ skills/
 1. Create `skills/<skill-name>/SKILL.md` with `name` and `description` frontmatter. `name` must match the folder name.
 2. Put long reference material in `skills/<skill-name>/references/` and link to it from `SKILL.md`.
 3. Add the skill folder to the `skills` array of a plugin entry in `.claude-plugin/marketplace.json`, or add a new plugin entry for it.
-4. Bump `version` on that plugin entry.
+4. Bump `version` on that plugin entry, and set the same `version` in the frontmatter of every skill in that plugin.
 5. Run `claude plugin validate .` before you push.
 
 `npx skills` finds every skill under `skills/` on its own, so it needs no changes.
