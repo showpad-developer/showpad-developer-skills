@@ -199,7 +199,7 @@ refreshSalesforceApi(): Promise<ApiConfig>
 
 ### OAuth API access — Online
 
-Used to authenticate as an integration user, e.g. to write GLOBAL AppsDB entries when the current user isn't an admin.
+Used to authenticate as an integration user, e.g. to write GLOBAL AppsDB entries when the current user isn't a Showpad Administrator.
 
 ```typescript
 getShowpadOAuthApi(
@@ -271,7 +271,7 @@ setStoreEntryValue(store: string, entryId: string, entryValue: Scalar): Promise<
 deleteStoreEntry(store: string, entryId: string): Promise<void>
 ```
 
-### Global-scoped (GLOBAL scope — omit `authentication` only when the current user is an admin)
+### Global-scoped (GLOBAL scope — omit `authentication` only when the current user is a Showpad Administrator)
 
 ```typescript
 getGlobalStoreEntries<T extends JsonValue = JsonValue>(store: string): Promise<AppsDbEntry<T>[]>
@@ -280,7 +280,7 @@ setGlobalStoreEntryValue(store: string, entryId: string, entryValue: Scalar, aut
 deleteGlobalStoreEntry(store: string, entryId: string, authentication?: AxiosInstance | string): Promise<void>
 ```
 
-### Store provisioning (admin use)
+### Store provisioning (Showpad Administrator use)
 
 ```typescript
 createStore(name: string, authentication?: AxiosInstance | string): Promise<void>
@@ -307,7 +307,7 @@ if (hasCollections) {
 
 ### Reading config in an Experience Type (Default Editor)
 
-The admin's values replace the defaults from `config.json`. Label leaves are `{ value }`. Asset, page and tag content slots get a `result` array of asset IDs, which you look up in `config.assets`:
+The Showpad Administrator's values replace the defaults from `config.json`. Label leaves are `{ value }`. Asset, page and tag content slots get a `result` array of asset IDs, which you look up in `config.assets`:
 
 ```typescript
 // Mirror your config.json shape

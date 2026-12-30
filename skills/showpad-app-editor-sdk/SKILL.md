@@ -68,7 +68,7 @@ interface ExperienceEditorError {
   message: string; // localized, user-facing
 }
 
-// Pickers and dialogs — resolve `undefined` when the admin cancels.
+// Pickers and dialogs — resolve `undefined` when the Showpad Administrator cancels.
 selectAssets(options?: SelectAssetsOptions): Promise<string[] | undefined>; // asset IDs, not Asset objects
 createAssetFilter(): Promise<string | undefined>;                          // new filter ID
 editAssetFilter(filterId: string): Promise<string | undefined>;            // possibly new filter ID — always store the returned one
@@ -90,10 +90,10 @@ type AssetType =
 
 Pick one:
 
-| Strategy                       | How it works                                                                                                  |
-| ------------------------------ | ------------------------------------------------------------------------------------------------------------- |
-| `registerEmitConfig` (default) | The builder pulls the config when the admin saves. The callback must return the current config synchronously. |
-| `emitConfig`                   | You push the config after every change (WYSIWYG or live preview).                                             |
+| Strategy                       | How it works                                                                                                                  |
+| ------------------------------ | ----------------------------------------------------------------------------------------------------------------------------- |
+| `registerEmitConfig` (default) | The builder pulls the config when the Showpad Administrator saves. The callback must return the current config synchronously. |
+| `emitConfig`                   | You push the config after every change (WYSIWYG or live preview).                                                             |
 
 ```typescript
 // On-demand (standard)
@@ -138,7 +138,7 @@ if (filterId) {
 }
 ```
 
-In the config, keep the `FilterRef` (`{ $refType: "asset-filter", $refId }`) as the source of truth, and resolve assets in the experience with `Showpad.getAssetIdsByFilterId`. Treat the ShowQL string as derived data, for example a preview or a value the admin can inspect.
+In the config, keep the `FilterRef` (`{ $refType: "asset-filter", $refId }`) as the source of truth, and resolve assets in the experience with `Showpad.getAssetIdsByFilterId`. Treat the ShowQL string as derived data, for example a preview or a value the Showpad Administrator can inspect.
 
 ### Reacting to save, publish and errors
 
@@ -175,7 +175,7 @@ type MyConfig = {
 
 The experience reads the editor's config with `Showpad.getConfig()`. It does **not** use `parseConfig()`, which is only for the Default Editor.
 
-`getConfig()` resolves `undefined` until the admin has saved a config, so merge it over defaults.
+`getConfig()` resolves `undefined` until the Showpad Administrator has saved a config, so merge it over defaults.
 
 ```typescript
 // experience/src/main.ts

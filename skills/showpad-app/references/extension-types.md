@@ -57,7 +57,7 @@ Every extension folder **must** contain `index.html` as the iframe entry point a
 experience/
 ├── index.html          # Entry point — loaded in iframe with ?configUrl=... appended
 ├── public/
-│   └── config.json     # Configuration schema for admins to customize. Required only when no "editorFolder" is defined.
+│   └── config.json     # Configuration schema for Showpad Administrators to customize. Required only when no "editorFolder" is defined.
 └── src/
     └── main.ts
 ```
@@ -68,7 +68,7 @@ When the `editorFolder` is not defined, the experience content will be edited vi
 
 #### config.json schema
 
-Defines editable labels and content slots that admins configure in the Default Editor.
+Defines editable labels and content slots that Showpad Administrators configure in the Default Editor.
 
 ```json
 {
@@ -104,11 +104,11 @@ Defines editable labels and content slots that admins configure in the Default E
 
 ##### Labels fields
 
-| Field         | Required | Description                                      |
-| ------------- | -------- | ------------------------------------------------ |
-| `value`       | Yes      | Default text shown when no admin override is set |
-| `description` | No       | Helper text shown to admins in the editor        |
-| `limit`       | No       | Maximum character count enforced in the editor   |
+| Field         | Required | Description                                                      |
+| ------------- | -------- | ---------------------------------------------------------------- |
+| `value`       | Yes      | Default text shown when no Showpad Administrator override is set |
+| `description` | No       | Helper text shown to Showpad Administrators in the editor        |
+| `limit`       | No       | Maximum character count enforced in the editor                   |
 
 Underscores in label keys are converted to spaces in the editor UI.
 
@@ -128,7 +128,7 @@ Underscores in label keys are converted to spaces in the editor UI.
 
 ### Custom Editor
 
-When `editorFolder` is set, the admin edits the experience in your own webapp instead of the Default Editor, and `config.json` is not needed.
+When `editorFolder` is set, the Showpad Administrator edits the experience in your own webapp instead of the Default Editor, and `config.json` is not needed.
 
 The config can have **any** JSON shape; Showpad items are stored as `$refType`/`$refId` references. For the config shape, the editor itself (Experience Editor SDK, save strategies, WYSIWYG mode with a shared `folder`/`editorFolder`, local testing) and how the experience reads the config, invoke the `showpad-app-editor-sdk` skill.
 
@@ -147,7 +147,7 @@ Showpad appends `?configUrl={path_to_config_file}&divisionId={division-id}` to t
 
 **Purpose:** Adds a section in the Showpad Apps area of the Admin Settings menu (Online Platform). Rendered as an iframe.
 
-**When to use:** Admins need to configure the app (e.g. set up teams, manage app-level settings).
+**When to use:** Showpad Administrators need to configure the app (e.g. set up teams, manage app-level settings).
 
 ### Manifest
 

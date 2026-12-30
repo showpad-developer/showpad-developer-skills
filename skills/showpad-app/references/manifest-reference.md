@@ -116,7 +116,7 @@ A Showpad App is a bundle that contains one or more web applications which are r
   "version": "1.0.0",
   "description": {
     "short": "Team management and activity proposals",
-    "full": "Enables admins to create teams, users to join teams, and sales reps to propose activities via a custom Experience."
+    "full": "Enables Showpad Administrators to create teams, users to join teams, and sales reps to propose activities via a custom Experience."
   },
   "icon": "icon.png",
   "images": ["images/screenshot-1.jpg"],
