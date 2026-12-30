@@ -1,6 +1,6 @@
 ---
 name: showpad-app
-description: This skill should be used when the user asks to "create a Showpad App", "scaffold a Showpad App", "build a Showpad App", "develop a Showpad App v2", "upload a Showpad App", "bundle a Showpad App", "add a Showpad extension", "create an experience type", "create a custom editor", "create admin settings extension", "create user settings extension", "create add content extension", "create asset viewer extension", "create shared space extension", or anything related to Showpad Apps v2 development, the Showpad CLI, or the Experience App SDK. Also use it whenever the user asks to build any interactive tool or content for Showpad without naming the format (for example "build a Showpad ROI calculator", "a product configurator for Showpad", "an interactive quiz for our Showpad reps"). It starts by choosing between a Showpad App v2 and an HTML5 web app: admin configuration requires a Showpad App v2, and sharing externally requires an HTML5 web app (showpad-html-app skill).
+description: This skill should be used when the user asks to "create a Showpad App", "scaffold a Showpad App", "build a Showpad App", "develop a Showpad App v2", "upload a Showpad App", "bundle a Showpad App", "add a Showpad extension", "create an experience type", "create a custom editor", "create admin settings extension", "create user settings extension", "create add content extension", "create asset viewer extension", "create shared space extension", or anything related to Showpad Apps v2 development, the Showpad CLI, or the Experience App SDK. Also use it whenever the user asks to build any interactive tool or content for Showpad without naming the format (for example "build a Showpad ROI calculator", "a product configurator for Showpad", "an interactive quiz for our Showpad reps"). It starts by choosing between a Showpad App v2 and an HTML5 web app: configuration by Showpad Administrators requires a Showpad App v2, and sharing externally requires an HTML5 web app (showpad-html-app skill).
 version: 1.3.0
 ---
 
@@ -24,23 +24,23 @@ You guide developers through the Showpad App v2 lifecycle: scaffold → develop 
 
 "Build a Showpad app" can mean either format. Choose one before you ask any Phase 1 question or write any code. Two questions decide it:
 
-1. **Must admins be able to configure the app** (texts, assets, settings, teams… changed in Showpad without rebuilding it)?
+1. **Must Showpad Administrators be able to configure the app** (texts, assets, settings, teams… changed in Showpad without rebuilding it)?
 2. **Must the app be shared** with external people (put in a Shared Space, or sent by email or link)?
 
 Apply the rules in order and stop at the first one that matches:
 
-| Configurable by admins? | Shared? | Format                                                                                                                                                                      |
-| :---------------------: | :-----: | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-|           Yes           |   No    | **Showpad App v2**: the only format with admin configuration. Continue with this skill.                                                                                     |
-|           No            |   Yes   | **HTML5 web app**: the only format that can be shared. Give the warning below, then switch to the `showpad-html-app` skill.                                                 |
-|           Yes           |   Yes   | **No format does both.** Tell the user, and ask which one matters more. If sharing wins, give the warning below. Don't build until they answer.                              |
-|           No            |   No    | Needs `trackEvent`, AppsDB, or a place in Showpad's own UI (settings, Add Content, asset viewer, Shared Space Quick Actions)? **Showpad App v2**. Otherwise **HTML5 web app**: it's simpler and works anywhere an asset can. |
+| Configurable by Showpad Administrators? | Shared? | Format                                                                                                                                                                                                                       |
+| :-------------------------------------: | :-----: | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+|                   Yes                   |    No   | **Showpad App v2**: the only format that Showpad Administrators can configure. Continue with this skill.                                                                                                                     |
+|                    No                   |   Yes   | **HTML5 web app**: the only format that can be shared. Give the warning below, then switch to the `showpad-html-app` skill.                                                                                                  |
+|                   Yes                   |   Yes   | **No format does both.** Tell the user, and ask which one matters more. If sharing wins, give the warning below. Don't build until they answer.                                                                              |
+|                    No                   |    No   | Needs `trackEvent`, AppsDB, or a place in Showpad's own UI (settings, Add Content, asset viewer, Shared Space Quick Actions)? **Showpad App v2**. Otherwise **HTML5 web app**: it's simpler and works anywhere an asset can. |
 
-Take the answers from the user's message when it gives them: "the marketing team updates the prices" means configurable, and "reps send it to prospects" means shared. If either one is unclear, ask both questions in one message, in plain words. Don't guess.
+**Always ask both questions, in one message and in plain words, before you choose.** Ask them even when the user's message seems to answer them, and even when it names a format ("a static HTML page", "a simple web app", "a zip", "a Showpad App v2"). Naming a format doesn't answer either question. When the message hints at an answer, say what you understood and ask the user to confirm it. Don't choose a format, scaffold or write any file until the user has answered both.
 
-**Warning when the choice is an HTML5 web app because it must be shared.** Before building, tell the user plainly: *the app won't be configurable. Admins can't change its texts, assets or settings in Showpad. Every change means editing the code, rebuilding the zip and uploading it again. It also can't use `trackEvent` or AppsDB.* Ask for confirmation if they had mentioned anything that sounds like configuration.
+**Warning when the choice is an HTML5 web app because it must be shared.** Before building, tell the user plainly: *the app won't be configurable. Showpad Administrators can't change its texts, assets or settings in Showpad. Every change means editing the code, rebuilding the zip and uploading it again. It also can't use `trackEvent` or AppsDB.* Ask for confirmation if they had mentioned anything that sounds like configuration.
 
-State the chosen format and the reason in one line (for example: "Showpad App v2, because admins need to set the product list"), then continue.
+State the chosen format and the reason in one line (for example: "Showpad App v2, because Showpad Administrators need to set the product list"), then continue.
 
 Don't start scaffolding until the Phase 1 questions are answered. If the user's message already answers them, go straight to Phase 2.
 
@@ -55,13 +55,13 @@ Ask the unanswered questions in a single message:
    | Goal                                                  | Extension type          |
    | ----------------------------------------------------- | ----------------------- |
    | A new Showpad Experience for sales reps               | `experienceTypes`       |
-   | A config panel for admins                             | `adminSettings`         |
+   | A config panel for Showpad Administrators                             | `adminSettings`         |
    | A settings panel for individual users                 | `userSettings`          |
    | Add content to Shared Spaces / Collections / My Files | `addContentExtensions`  |
    | Enhance the asset viewer                              | `assetViewerExtensions` |
    | Quick Actions in Shared Spaces                        | `sharedSpaceExtensions` |
 
-   For `experienceTypes`, also ask: should admins edit it with the **Default Editor** (a form generated from `config.json`) or a **Custom Editor** (your own webapp, set with `editorFolder`)? Custom Editors are **beta**: they rely on `Showpad.getConfig` / `getAssetsByIds` / `getAssetIdsByFilterId`, which only work on orgs with the `experience_app_custom_editor` feature flag. If it isn't enabled, they must ask their Showpad account manager.
+   For `experienceTypes`, also ask: should Showpad Administrators edit it with the **Default Editor** (a form generated from `config.json`) or a **Custom Editor** (your own webapp, set with `editorFolder`)? Custom Editors are **beta**: they rely on `Showpad.getConfig` / `getAssetsByIds` / `getAssetIdsByFilterId`, which only work on orgs with the `experience_app_custom_editor` feature flag. If it isn't enabled, they must ask their Showpad account manager.
 
 2. **App key?** Format `com.your-company.your-app`. It must be globally unique, lowercase (`^[a-z][a-z0-9.-]+$`) and must not start with `com.showpad.`.
 3. **Developer name?** Must not contain `showpad`.
@@ -185,7 +185,7 @@ main();
 ### Experience types
 
 - **Default Editor** (no `editorFolder`): add `config.json` to the experience folder's `public/` directory, so that Vite copies it into `dist/<folder>/`. With no build step, put it at the folder root. The schema and how to read it (`Showpad.parseConfig()` / `parseEnrichedConfig()`) are in `references/extension-types.md`.
-- **Custom Editor** (`editorFolder` set, beta): no `config.json`. Invoke the `showpad-app-editor-sdk` skill. `Showpad.getConfig()` resolves `undefined` until the admin saves, so always merge it over a default config. It covers both the editor webapp and how the experience reads and resolves the config. `editorFolder` can be a separate folder or the same as `folder` (WYSIWYG mode: the editor is loaded with `?edit=true`).
+- **Custom Editor** (`editorFolder` set, beta): no `config.json`. Invoke the `showpad-app-editor-sdk` skill. `Showpad.getConfig()` resolves `undefined` until the Showpad Administrator saves, so always merge it over a default config. It covers both the editor webapp and how the experience reads and resolves the config. `editorFolder` can be a separate folder or the same as `folder` (WYSIWYG mode: the editor is loaded with `?edit=true`).
 
 ### AppsDB
 

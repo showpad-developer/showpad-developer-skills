@@ -1,6 +1,6 @@
 ---
 name: showpad-html-app
-description: Use when building an HTML5 web app as a Showpad asset or when a Showpad app must be shared externally (Shared Spaces, email, link). A web app can be shared but can't be configured by admins: to choose between a web app and a Showpad App v2, use the showpad-app skill.
+description: Use when building an HTML5 web app, static HTML page or HTML app for Showpad (a zipped Library asset), or when a Showpad app must be shared externally (Shared Spaces, email, link). A web app can be shared but can't be configured by Showpad Administrators: to choose between a web app and a Showpad App v2, use the showpad-app skill.
 version: 1.3.0
 ---
 
@@ -12,9 +12,11 @@ Source: https://developer.showpad.com/docs/html5-apps/intro/
 
 ## Check the fit first
 
-A web app can be shared externally (Shared Spaces, email, link), but **admins can't configure it**. If the app must be configurable by admins, or needs `trackEvent`, AppsDB or a place in Showpad's own UI, it must be a Showpad App v2: stop and load the `showpad-app` skill, which makes this choice in its Step 0.
+**Always ask these two questions first**, in one message, even when the user asked for a static HTML app and even when their message seems to answer them: *Must Showpad Administrators be able to configure the app in Showpad?* and *Must it be shared with external people (Shared Space, email or link)?* When the message hints at an answer, say what you understood and ask the user to confirm it. Don't write any file until they've answered both.
 
-**Warn the user in your first reply, before you write any file.** Give the whole warning, not a shortened one: the app won't be configurable. Admins can't change its texts, assets or settings in Showpad, and every change means editing the code, rebuilding the zip and uploading it again. It also can't use `trackEvent` (Showpad logs only the asset open) or AppsDB.
+**Take the decision from the table in Step 0 of the `showpad-app` skill**, never from this skill alone: load that skill if it isn't loaded yet, and apply its rules in order. Continue here only if the table says HTML5 web app. A web app can be shared externally (Shared Spaces, email, link), but **Showpad Administrators can't configure it**.
+
+**Warn the user in your first reply, before you write any file.** Give the whole warning, not a shortened one: the app won't be configurable. Showpad Administrators can't change its texts, assets or settings in Showpad, and every change means editing the code, rebuilding the zip and uploading it again. It also can't use `trackEvent` (Showpad logs only the asset open) or AppsDB.
 
 ## Hard packaging rules
 
@@ -135,7 +137,7 @@ https://{org}.showpad.biz/webapp2/share?action=email&subject=...&body=...&attach
 
 ## Outgrowing a web app
 
-If the requirements grow (admin configuration, tracking, AppsDB), keep the build: a Vite project with `base: './'` can become the folder of an `experienceTypes` extension unchanged. Load the `showpad-app` skill and start at its Phase 1. That adds a manifest, a `config.json` or Custom Editor, and the CLI bundle/upload. The asset keeps working until it's replaced. Note that an experience can't be shared through Shared Spaces.
+If the requirements grow (configuration by Showpad Administrators, tracking, AppsDB), keep the build: a Vite project with `base: './'` can become the folder of an `experienceTypes` extension unchanged. Load the `showpad-app` skill and start at its Phase 1. That adds a manifest, a `config.json` or Custom Editor, and the CLI bundle/upload. The asset keeps working until it's replaced. Note that an experience can't be shared through Shared Spaces.
 
 ## Security
 

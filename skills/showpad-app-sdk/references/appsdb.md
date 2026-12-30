@@ -22,10 +22,10 @@ Individual key/value objects within a Store:
 
 ### Scopes
 
-| Scope    | Who can access                            | Who can create/write                                                                                            |
-| -------- | ----------------------------------------- | --------------------------------------------------------------------------------------------------------------- |
-| `USER`   | The specific user (data is user-isolated) | Any authenticated user                                                                                          |
-| `GLOBAL` | All users in the organization             | Admin users, or any user via an OAuth instance/token of a requester with the `appsdb_online_integrations` scope |
+| Scope    | Who can access                            | Who can create/write                                                                                                       |
+| -------- | ----------------------------------------- | -------------------------------------------------------------------------------------------------------------------------- |
+| `USER`   | The specific user (data is user-isolated) | Any authenticated user                                                                                                     |
+| `GLOBAL` | All users in the organization             | Showpad Administrators, or any user via an OAuth instance/token of a requester with the `appsdb_online_integrations` scope |
 
 Use `USER` scope for personal preferences (e.g. "which team am I on").  
 Use `GLOBAL` scope for org-wide data (e.g. "list of all teams").
@@ -65,7 +65,7 @@ await Showpad.deleteStoreEntry("teams-store", "entry-id");
 
 ### Global-scoped entries
 
-Reads are open to all users. Writes and deletes take an optional `authentication` argument (OAuth `AxiosInstance` or access token). Omit it only when the current user is an admin. That is typical in `adminSettings`, but don't assume it in an extension non-admins can open.
+Reads are open to all users. Writes and deletes take an optional `authentication` argument (OAuth `AxiosInstance` or access token). Omit it only when the current user is a Showpad Administrator. That is typical in `adminSettings`, but don't assume it in an extension that users who aren't Showpad Administrators can open.
 
 ```typescript
 // Read a specific global entry
@@ -79,8 +79,8 @@ const entries = await Showpad.getGlobalStoreEntries<{ label: string }>(
   "global-store",
 );
 
-// Write as a non-admin user (requires an OAuth instance).
-// clientSecret ships in the bundle: prefer admin-only writes or a backend when possible.
+// Write as a user who isn't a Showpad Administrator (requires an OAuth instance).
+// clientSecret ships in the bundle: prefer writes by Showpad Administrators only, or a backend, when possible.
 const instance = await Showpad.getShowpadOAuthInstanceInteractive(
   clientId,
   clientSecret,
@@ -134,14 +134,14 @@ await Showpad.setStoreEntryValue("teams-store", "all-teams", {
 
 ## Full example: team management
 
-Teams are shared with everyone, so they live in GLOBAL scope (written by admins from `adminSettings`). Each user's choice is private, so it lives in USER scope. That way no user identifier needs to be stored.
+Teams are shared with everyone, so they live in GLOBAL scope (written by Showpad Administrators from `adminSettings`). Each user's choice is private, so it lives in USER scope. That way no user identifier needs to be stored.
 
 ```typescript
 import { Showpad } from "@showpad/experience-app-sdk";
 
 type Team = { id: string; name: string };
 
-// adminSettings: create a team. The user is an admin, so no OAuth instance is needed.
+// adminSettings: create a team. The user is a Showpad Administrator, so no OAuth instance is needed.
 async function createTeam(name: string): Promise<void> {
   const team: Team = { id: crypto.randomUUID(), name };
   await Showpad.setGlobalStoreEntryValue("teams-store", team.id, team);
